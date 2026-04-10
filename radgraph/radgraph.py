@@ -168,7 +168,7 @@ class RadGraph(nn.Module):
         instances = [self.reader.text_to_instance(line) for line in model_input]
         data = AllennlpDataset(instances)
         data.index_with(self.model.vocab)
-        iterator = PyTorchDataLoader(batch_size=1, dataset=data)
+        iterator = PyTorchDataLoader(batch_size=self.batch_size, dataset=data)
 
         # Forward
         results = []
